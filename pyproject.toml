@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyhsi"
+version = "0.1.0"
+description = "Hyperspectral imaging algorithms and models"
+requires-python = ">=3.11"
+
+dependencies = [
+    "numpy>=1.26",
+	"jax",
+	"jaxtyping",
+	"beartype",
+]
+
+[project.optional-dependencies]
+cuda = ["jax[cuda13]"]
+dl = ["equinox", "optax"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY"]
+ignore = ["F722"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
