@@ -5,6 +5,7 @@ import jax.numpy as jnp
 from jaxtyping import Num, Float
 
 
+@jax.jit
 def false_color_pca(
     cube: Num[jax.Array, "height width bands"], clip_percentiles: tuple[float, float] = (0.5, 99.5)
 ) -> Float[jax.Array, "height width 3"]:

@@ -29,7 +29,6 @@ def fit(X: Num[Array, "pixels bands"], k: int, method: Literal["cov", "svd"] = "
         assert_never(method)  # pyright: ignore[reportUnreachable]
 
 
-@partial(jax.jit, static_argnames="k")
 def _cov_fit(X: Num[Array, "pixels bands"], k: int) -> PCAState:
     mean = jnp.mean(X, axis=0)
     cov = jnp.cov(X, rowvar=False)  # (bands, bands), divides by N-1
@@ -52,7 +51,6 @@ def _cov_fit(X: Num[Array, "pixels bands"], k: int) -> PCAState:
     return PCAState(mean, components, explained_variance, explained_variance_ratio)
 
 
-@partial(jax.jit, static_argnames="k")
 def _svd_fit(X: Num[Array, "pixels bands"], k: int) -> PCAState:
     mean = jnp.mean(X, axis=0)
     _, s, Vt = jnp.linalg.svd(X - mean, full_matrices=False)
