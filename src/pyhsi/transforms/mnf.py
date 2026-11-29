@@ -11,7 +11,8 @@ class MNFState(NamedTuple):
     mean: Float[Array, " bands"]
     components: Float[Array, "k bands"]
     inverse_components: Float[Array, "k bands"]
-    eigenvalues: Float[Array, " k"]
+    explained_variance: Float[Array, " k"]
+    explained_variance_ratio: Float[Array, " k"]
 
 
 @partial(jax.jit, static_argnames="k")
@@ -53,7 +54,12 @@ def fit(
     components = components * signs[:, None]
     inverse_components = inverse_components * signs[:, None]
 
-    return MNFState(mean, components, inverse_components, eigvals[:k])
+    explained_variance = eigvals[:k]
+    explained_variance_ratio = explained_variance / jnp.sum(eigvals)
+
+    return MNFState(
+        mean, components, inverse_components, explained_variance, explained_variance_ratio
+    )
 
 
 @jax.jit
