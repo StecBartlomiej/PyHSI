@@ -3,8 +3,9 @@ from pathlib import Path
 from typing import Literal, NamedTuple, TextIO, cast, get_args
 
 import jax
+import jax.numpy as jnp
 import numpy as np
-from jaxtyping import Array, Num
+from jaxtyping import Array, Float, Num
 
 Interleave = Literal["bsq", "bil", "bip"]
 
@@ -36,6 +37,7 @@ class EnviHeader(NamedTuple):
     interleave: Interleave
     byte_order: int  # 0 - little endian, 1 - big endian
     header_offset: int  # bytes to skip at the start of the data file
+    wavelength: Float[Array, " bands"] | None  # band centers, unit in extra["wavelength units"]
     extra: dict[str, str]  # all remaining entries, e.g. "wavelength" or "file type"
 
 
@@ -71,6 +73,12 @@ def parse_header(text: TextIO) -> EnviHeader:
 
     header_offset = int(entries.pop("header offset", 0))
 
+    wavelength = None
+    if "wavelength" in entries:
+        wavelength = jnp.array([float(v) for v in entries.pop("wavelength").split(",")])
+        if wavelength.shape != (bands,):
+            raise ValueError(f"Expected {bands} wavelengths, got {wavelength.shape[0]}")
+
     return EnviHeader(
         height=height,
         width=width,
@@ -79,6 +87,7 @@ def parse_header(text: TextIO) -> EnviHeader:
         interleave=cast(Interleave, interleave),  # validated above
         byte_order=byte_order,
         header_offset=header_offset,
+        wavelength=wavelength,
         extra=entries,
     )
 

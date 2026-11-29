@@ -74,6 +74,7 @@ def test_parse_required_entries():
     assert header.interleave == "bsq"
     assert header.byte_order == 0
     assert header.header_offset == 0
+    assert header.wavelength is None
     assert header.extra == {}
 
 
@@ -104,17 +105,26 @@ Interleave = BIL
 
 def test_parse_braced_values():
     text = make_header() + (
-        "description = {Single line}\n"
-        "wavelength = {\n 400.0, 500.0,\n 600.0}\n"
-        "band names = {a = 1,\n b = 2}\n"
-        "sensor type = AVIRIS\n"
+        "description = {Single line}\nband names = {a = 1,\n b = 2}\nsensor type = AVIRIS\n"
     )
     extra = parse(text).extra
 
     assert extra["description"] == "Single line"
-    assert extra["wavelength"] == "400.0, 500.0, 600.0"
     assert extra["band names"] == "a = 1, b = 2"
     assert extra["sensor type"] == "AVIRIS"
+
+
+def test_parse_wavelength():
+    text = make_header() + "wavelength = {\n 400.0, 450.5,\n 500, 550.0, 600.0}\n"
+    header = parse(text)
+
+    np.testing.assert_allclose(header.wavelength, [400.0, 450.5, 500.0, 550.0, 600.0])
+    assert "wavelength" not in header.extra
+
+
+def test_parse_wavelength_count_mismatch_raises():
+    with pytest.raises(ValueError, match="Expected 5 wavelengths, got 3"):
+        parse(make_header() + "wavelength = {400, 500, 600}\n")
 
 
 @pytest.mark.parametrize("key", ["samples", "lines", "bands", "data_type", "interleave"])
