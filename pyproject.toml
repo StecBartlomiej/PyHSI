@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -19,6 +19,7 @@ dependencies = [
 cuda = ["jax[cuda13]"]
 dl = ["equinox", "optax"]
 dev = ["pytest", "ruff", "pre-commit"]
+all = ["pyhsi[cuda,dl,dev]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
