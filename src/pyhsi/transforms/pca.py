@@ -79,3 +79,12 @@ def transform(state: PCAState, X: Num[Array, "pixels bands"]) -> Float[Array, "p
 @jax.jit
 def inverse_transform(state: PCAState, Z: Float[Array, "pixels k"]) -> Float[Array, "pixels bands"]:
     return Z @ state.components + state.mean
+
+
+@jax.jit
+def fit_transform(
+    X: Num[Array, "pixels bands"], k: int, method: Literal["cov", "svd"] = "cov"
+) -> tuple[Float[Array, "pixels k"], PCAState]:
+    state = fit(X, k=k, method=method)
+    Xk = transform(state, X)
+    return Xk, state
