@@ -18,7 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 cuda = ["jax[cuda13]"]
 dl = ["equinox", "optax"]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "pre-commit"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -32,4 +32,4 @@ ignore = ["F722"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
+#addopts = "--jaxtyping-packages=pyhsi,beartype.beartype"
