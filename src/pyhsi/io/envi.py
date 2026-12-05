@@ -1,6 +1,7 @@
+import io
 import os
 from pathlib import Path
-from typing import Literal, NamedTuple, TextIO, cast, get_args
+from typing import Literal, NamedTuple, cast, get_args
 
 import jax
 import jax.numpy as jnp
@@ -41,7 +42,7 @@ class EnviHeader(NamedTuple):
     extra: dict[str, str]  # all remaining entries, e.g. "wavelength" or "file type"
 
 
-def parse_header(text: TextIO) -> EnviHeader:
+def parse_header(text: io.TextIOBase) -> EnviHeader:
     first_line = text.readline().strip()
     if first_line != "ENVI":
         raise ValueError(f"Missing 'ENVI' string on the first line, got {first_line!r}")
@@ -92,7 +93,7 @@ def parse_header(text: TextIO) -> EnviHeader:
     )
 
 
-def _parse_entries(text: TextIO) -> dict[str, str]:
+def _parse_entries(text: io.TextIOBase) -> dict[str, str]:
     """Parse 'key = value' lines. Values in braces may span multiple lines."""
     entries: dict[str, str] = {}
     lines = iter(text)
