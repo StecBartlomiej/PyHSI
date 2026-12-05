@@ -1,7 +1,8 @@
 from functools import partial
+
 import jax
 import jax.numpy as jnp
-from jaxtyping import Array, Num, Float, Int
+from jaxtyping import Array, Float, Int
 
 from pyhsi.transforms import pca
 
@@ -41,7 +42,8 @@ def transform(
 ) -> tuple[Float[Array, "Endmembers Bands"], Int[Array, " Endmembers"]]:
     if not (1 < n_endmembers < cube.shape[-1]):
         raise ValueError(
-            f"Number of endmembers must be positive number and less then bands in the cube, got {n_endmembers}"
+            "Number of endmembers must be positive number"
+            f"and less then bands in the cube, got {n_endmembers}"
         )
     N_pixels, Bands = cube.shape
 

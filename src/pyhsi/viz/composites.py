@@ -1,8 +1,8 @@
-from pyhsi.transforms import pca
-
 import jax
 import jax.numpy as jnp
-from jaxtyping import Num, Float, Bool
+from jaxtyping import Bool, Float, Num
+
+from pyhsi.transforms import pca
 
 
 @jax.jit
