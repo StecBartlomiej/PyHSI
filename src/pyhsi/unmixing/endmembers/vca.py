@@ -1,5 +1,3 @@
-from functools import partial
-
 import jax
 import jax.numpy as jnp
 from jaxtyping import Array, Float, Int
@@ -7,7 +5,7 @@ from jaxtyping import Array, Float, Int
 from pyhsi.transforms import pca
 
 
-@partial(jax.jit, static_argnames="n_endmembers")
+@jax.jit(static_argnames="n_endmembers")
 def snr_estimation(cube: Float[Array, "Pixels Bands"], n_endmembers: int) -> Float[Array, ""]:
     N_pixels, bands = cube.shape
 
@@ -36,7 +34,7 @@ def snr_estimation(cube: Float[Array, "Pixels Bands"], n_endmembers: int) -> Flo
     return snr
 
 
-@partial(jax.jit, static_argnames="n_endmembers")
+@jax.jit(static_argnames="n_endmembers")
 def transform(
     cube: Float[Array, "Pixels Bands"], n_endmembers: int
 ) -> tuple[Float[Array, "Endmembers Bands"], Int[Array, " Endmembers"]]:

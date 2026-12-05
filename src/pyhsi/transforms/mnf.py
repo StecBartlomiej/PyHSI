@@ -1,4 +1,3 @@
-from functools import partial
 from typing import NamedTuple
 
 import jax
@@ -15,7 +14,7 @@ class MNFState(NamedTuple):
     explained_variance_ratio: Float[Array, " k"]
 
 
-@partial(jax.jit, static_argnames="k")
+@jax.jit(static_argnames="k")
 def fit(
     X: Num[Array, "pixels bands"],
     noise_cov: Float[Array, "bands bands"],

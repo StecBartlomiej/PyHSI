@@ -1,4 +1,3 @@
-from functools import partial
 from typing import Literal, NamedTuple, assert_never
 
 import jax
@@ -13,7 +12,7 @@ class PCAState(NamedTuple):
     explained_variance_ratio: Float[Array, " k"]
 
 
-@partial(jax.jit, static_argnames=("k", "method"))
+@jax.jit(static_argnames=("k", "method"))
 def fit(X: Num[Array, "pixels bands"], k: int, method: Literal["cov", "svd"] = "cov") -> PCAState:
     max_k = min(X.shape)  # min(pixels, bands)
     if not 1 <= k <= max_k:
