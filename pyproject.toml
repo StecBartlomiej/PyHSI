@@ -22,7 +22,8 @@ dependencies = [
 cuda = ["jax[cuda13]"]
 dl = ["equinox", "optax"]
 dev = ["pytest", "ruff", "pre-commit"]
-all = ["pyhsi[cuda,dl,dev]"]
+examples = ["matplotlib"]
+all = ["pyhsi[cuda,dl,dev,examples]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
