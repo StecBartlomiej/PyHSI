@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 
 from pyhsi.datasets import dataset as ds
 from pyhsi.transforms import pca
+from pyhsi.unmixing.abundances import fcls
 from pyhsi.unmixing.endmembers import vca
 from pyhsi.viz.composites import false_color_pca
 
@@ -41,3 +42,12 @@ if __name__ == "__main__":
         plt.plot(endmembers[i, :], label=f"{i}")
     plt.legend()
     plt.show()
+
+    abundances = fcls.fcls(endmembers, flat_cube)
+
+    heat_maps = abundances.reshape(H, W, n_endmembers)
+
+    for i in range(n_endmembers):
+        plt.imshow(heat_maps[:, :, i], label=f"{i}", cmap="viridis", vmin=0.0, vmax=1.0)
+        plt.colorbar()
+        plt.show()
